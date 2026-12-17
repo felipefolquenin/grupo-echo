@@ -49,21 +49,30 @@ nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px;f
 nav ul a:hover{color:var(--or)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 
-.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:min(calc(100vh - 68px),780px)}
-.hero .tx{padding:72px 56px 64px max(24px,calc((100vw - 1200px)/2 + 24px));display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(40px,5.4vw,68px)}
-.hero h1 b{color:var(--or)}
-.hero p{font-size:19px;margin:26px 0 34px;max-width:520px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .ph{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--bg)}
-.hero .ph figure{margin:0;position:relative;overflow:hidden}
-.hero .ph img{width:100%;height:100%;object-fit:cover}
-.hero .ph figcaption{position:absolute;top:16px;left:16px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px}
-.hero .ph .dp figcaption{background:var(--or);color:#fff}
-.hero .tag{position:absolute;left:24px;bottom:24px;background:var(--bg);padding:16px 20px;border-radius:14px;font-size:14px;max-width:280px;line-height:1.45}
-.hero .tag b{display:block;color:var(--ink);font-weight:600;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
-.chips span{font-size:14px;font-weight:400;border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:var(--card)}
+.intro{text-align:center;padding:84px 0 72px}
+.intro .mk{width:min(260px,60vw);height:auto;color:var(--or);margin:0 auto 18px;display:block}
+.intro .sub{font-size:14px;color:var(--mut);font-weight:400;margin-bottom:44px}
+.intro h1{font-size:clamp(36px,5vw,62px);max-width:900px;margin:0 auto}
+.intro h1 b{color:var(--or)}
+.intro p.ld{font-size:19px;max-width:640px;margin:24px auto 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:52px auto 44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left}
+.how div{padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.how div+div{border-left:1px solid var(--line)}
+.how span{grid-row:span 2;font-size:30px;font-weight:300;color:var(--or);line-height:1}
+.how b{color:var(--ink);font-weight:500;font-size:16px}
+.how small{font-size:14.5px;color:var(--mut);line-height:1.5}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.show{padding:0 0 100px}
+.show .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.show figure{margin:0}
+.show img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
+.show figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:14px;font-size:15px;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:14px}
+.show figcaption b{color:var(--ink);font-weight:500}
+.show .dp figcaption b{color:var(--or)}
+.show .cap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.show .cap h2{font-size:clamp(30px,3.8vw,46px)}
+.show .cap h2 b{color:var(--or)}
+.show .cap p{max-width:420px;font-size:16px;color:var(--mut)}
 
 section{padding:100px 0;border-top:1px solid var(--line)}
 .sh{max-width:720px;margin-bottom:56px}
@@ -132,9 +141,11 @@ footer .ln{display:flex;gap:22px;flex-wrap:wrap}
 
 @media(max-width:1000px){
   nav ul{display:none}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero .tx{padding:48px 24px 40px}
-  .hero .ph{height:100vw;max-height:620px}
+  .how{grid-template-columns:1fr}
+  .how div+div{border-left:0;border-top:1px solid var(--line)}
+  .intro{padding:56px 0 52px}
+  .show .pics{gap:10px}
+  .show figcaption{flex-direction:column;gap:2px;font-size:14px}
   .areas{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plans,.trust,.final .w,.prova{grid-template-columns:1fr}
@@ -146,7 +157,7 @@ footer .ln{display:flex;gap:22px;flex-wrap:wrap}
   .logo span{display:none}
   .areas,.steps{grid-template-columns:1fr}
   .cta .btn{width:100%}
-  .hero p{font-size:17px}
+  .intro p.ld{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
@@ -162,22 +173,29 @@ footer .ln{display:flex;gap:22px;flex-wrap:wrap}
   <a class="btn pri" href="#contato">Solicitar atendimento</a>
 </div></nav>
 
-<header class="hero">
-  <div class="tx">
-    <div class="lbl">Echo Manutenções · Guarapuava-PR</div>
-    <h1>Sua casa em dia, <b>todo mês.</b> Sem ficar caçando prestador.</h1>
-    <p>A Echo cuida da manutenção da sua casa ou do seu comércio com visita mensal, checklist fixo e preço fechado. Elétrica, hidráulica, calhas, pintura e jardim com uma equipe só. E se algo quebrar fora do dia da visita, você chama e a Echo vai.</p>
-    <div class="cta">
-      <a class="btn pri" href="https://wa.me/5542988408840?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20conhecer%20os%20planos%20da%20Echo%20Manuten%C3%A7%C3%B5es." target="_blank" rel="noopener">Solicitar atendimento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn out" href="#planos">Ver planos</a>
-    </div>
-    <div class="chips"><span>Casas</span><span>Comércios</span><span>Lojas e escritórios</span></div>
+<header class="intro"><div class="w">
+  <svg class="mk" viewBox="0 0 260 150" fill="none" role="img" aria-label="Echo Manutenções"><path d="M22 58 130 6l108 52" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="130" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="86" fill="currentColor" letter-spacing="-2">echo</text></svg>
+  <div class="sub">Manutenções · Casas e comércios · Guarapuava-PR</div>
+  <h1>Sua casa em dia, <b>todo mês.</b> Sem ficar caçando prestador.</h1>
+  <p class="ld">Elétrica, hidráulica, calhas, pintura e jardim com uma equipe só, preço fechado e atendimento emergencial incluso.</p>
+  <div class="how">
+    <div><span>1</span><b>Escolha o plano</b><small>Casa Completa, Casa sem Jardim ou Comércio.</small></div>
+    <div><span>2</span><b>Agende a primeira visita</b><small>Conhecemos o local e montamos o checklist.</small></div>
+    <div><span>3</span><b>A Echo cuida todo mês</b><small>Visita, reparos e relatório com fotos.</small></div>
   </div>
-  <div class="ph">
-    <figure><img src="img/caixa-antes.jpg" alt="Caixa d'água com sujeira no fundo antes da limpeza" width="900" height="1600"><figcaption>Antes</figcaption></figure>
-    <figure class="dp"><img src="img/caixa-depois.jpg" alt="A mesma caixa d'água limpa depois da Echo" width="900" height="1600"><figcaption>Depois</figcaption></figure>
+  <div class="cta">
+    <a class="btn pri" href="https://wa.me/5542988408840?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20conhecer%20os%20planos%20da%20Echo%20Manuten%C3%A7%C3%B5es." target="_blank" rel="noopener">Solicitar atendimento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn out" href="#planos">Ver planos</a>
   </div>
-</header>
+</div></header>
+
+<div class="show"><div class="w">
+  <div class="cap"><h2>Você beberia <b>desta água?</b></h2><p>É a mesma caixa d'água, antes e depois da limpeza feita pela Echo. A limpeza da caixa faz parte do checklist.</p></div>
+  <div class="pics">
+    <figure><img src="img/caixa-antes.jpg" alt="Caixa d'água com sujeira no fundo antes da limpeza" width="900" height="1600"><figcaption><b>Antes</b><span>Água turva e sedimentos no fundo</span></figcaption></figure>
+    <figure class="dp"><img src="img/caixa-depois.jpg" alt="A mesma caixa d'água limpa depois da Echo" width="900" height="1600"><figcaption><b>Depois</b><span>Caixa limpa, pronta para encher</span></figcaption></figure>
+  </div>
+</div></div>
 
 <section id="servicos"><div class="w">
   <div class="sh"><div class="lbl">O que cuidamos</div><h2>Tudo o que costuma quebrar, <b>visto antes de virar problema.</b></h2></div>
